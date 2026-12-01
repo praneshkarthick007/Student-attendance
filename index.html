@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Attendance Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Student Attendance Manager</h1>
+    <p>Add students, mark attendance and generate reports</p>
+  </header>
+
+  <main>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section>
+      <h2>1. Add Student</h2>
+      <form id="studentForm">
+        <label>Roll No <input id="roll" required maxlength="20"></label>
+        <label>Name <input id="name" required maxlength="60"></label>
+        <label>Class <input id="className" required maxlength="30"></label>
+        <button type="submit">Add Student</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>2. Mark Attendance</h2>
+      <label>Date <input type="date" id="date"></label>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Roll No</th><th>Name</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="markBody"></tbody>
+        </table>
+      </div>
+      <button type="button" id="saveBtn">Save Attendance</button>
+    </section>
+
+    <section>
+      <h2>3. Attendance Records</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Roll No</th><th>Name</th><th>Status</th></tr></thead>
+          <tbody id="recordBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Attendance Report</h2>
+      <p id="summary"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Roll No</th><th>Name</th><th>Class</th><th>Present</th><th>Absent</th><th>Percentage</th><th>Remark</th></tr></thead>
+          <tbody id="reportBody"></tbody>
+        </table>
+      </div>
+      <button type="button" id="csvBtn">Download CSV</button>
+      <button type="button" id="printBtn">Print Report</button>
+    </section>
+  </main>
+
+  <script src="attendance.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
